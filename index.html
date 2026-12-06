@@ -282,7 +282,7 @@ tr.det td{padding-top:0}
 <footer class="foot" id="about"><div class="wrap">
   <div><h3>About this tracker</h3><p>AAES Seizure Watch collects public reports of seizures of smuggled or hoarded agricultural products (rice, sugar, onions, vegetables, meat, fish) and tobacco in the Philippines, along with case filings and court rulings under Republic Act No. 12022, the Anti-Agricultural Economic Sabotage Act.</p><p>Every entry links to the news report or agency release it is based on.</p></div>
   <div><h3>How to read the data</h3><ul><li>Values are as first reported, often estimates.</li><li>One seizure covered by several outlets is one case.</li><li>"Cites RA 12022" means the report names the Act.</li><li>Status reflects the latest report we found.</li></ul></div>
-  <div><h3>Sources</h3><p>Daily Tribune, Inquirer, Manila Bulletin, Philstar, GMA, SunStar, Manila Times, PNA, PTV, MindaNews, PortCalls, and releases of the BOC, DA, PNP, PCG and NBI.</p><p>Photos shown are official government images (RA 8293, Sec. 176), credited to the issuing agency.</p></div>
+  <div><h3>Sources</h3><p>Daily Tribune, Inquirer, Manila Bulletin, Philstar, GMA, SunStar, Manila Times, PNA, PTV, MindaNews, PortCalls, and releases of the BOC, DA, PNP, PCG and NBI.</p><p>Lead images are official agency photos or the preview image published with the linked report, shown with credit and a link to the source for public-interest, non-commercial use. Rights remain with their owners.</p></div>
   <p class="fine">Compiled from public reports for reference. Not legal advice and not an official government record. Report an error or a missing case to the site owner.</p>
 </div></footer>
 
@@ -328,7 +328,7 @@ function renderLead(){
   const ph=c.photo&&safe(c.photo.url)?c.photo:null;
   if(!ph){fallback();return}
   const pu=safe(ph.page);
-  $('art').innerHTML=`<div class="frame"><img alt="${esc(ph.alt||'Official photo of the seizure')}"></div><figcaption>Photo: ${pu?`<a href="${esc(pu)}" target="_blank" rel="noopener">${esc(ph.credit||'Government agency')}</a>`:esc(ph.credit||'Government agency')}</figcaption>`;
+  $('art').innerHTML=`<div class="frame"><img alt="${esc(ph.alt||'Photo of the seizure')}" referrerpolicy="no-referrer"></div><figcaption>${ph.kind==='preview'?'Image':'Photo'}: ${pu?`<a href="${esc(pu)}" target="_blank" rel="noopener">${esc(ph.credit||'Government agency')}</a>`:esc(ph.credit||'Government agency')}</figcaption>`;
   const im=$('art').querySelector('img');im.onerror=fallback;im.src=ph.url;
 }
 
@@ -415,17 +415,8 @@ $('copy').addEventListener('click',async()=>{
   setTimeout(()=>$('copy').textContent='Copy as CSV',2500);
 });
 
-let live=false;
 const fail=m=>{if(cases.length)return;$('feed').innerHTML=`<div class="empty">${esc(m)}</div>`;$('rows').innerHTML=`<tr><td colspan="5"><div class="empty">${esc(m)}</div></td></tr>`;$('lead').querySelector('h1').textContent=m};
-fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||live||!Array.isArray(j.cases))return;cases=j.cases;meta=j.meta||null;runs=Array.isArray(j.runs)?j.runs:[];render()}).catch(()=>{});
-(async()=>{
-  const db=window.claude?await window.claude.use('db'):null;
-  if(!db){setTimeout(()=>fail('The case register could not be loaded.'),6000);return}
-  let tm=setTimeout(()=>fail('The case register can\'t be reached yet. It will appear when the connection returns.'),10000);
-  db.collection('cases').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.empty&&cases.length&&!live)return;live=true;cases=s.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{clearTimeout(tm);fail('The case register could not be loaded.')});
-  db.doc('meta/status').onSnapshot(s=>{if(s.exists){meta=s.data();renderHead()}},()=>{});
-  db.collection('runs').onSnapshot(s=>{if(!s.empty){runs=s.docs.map(d=>d.data());renderLog()}},()=>{});
-})();
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!Array.isArray(j.cases))throw 0;cases=j.cases;meta=j.meta||null;runs=Array.isArray(j.runs)?j.runs:[];render()}).catch(()=>fail('The case register could not be loaded. Please refresh the page.'));
 }
 </script>
 </body>
