@@ -32,32 +32,57 @@ button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 
 <style>
 .top{background:var(--field);color:var(--fieldink)}
-.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-h1{margin:0;font-size:clamp(38px,5.4vw,62px);text-wrap:balance}
-.find{font-size:17px;margin:14px 0 0;max-width:60ch;color:var(--fieldink)}
-.stamp{color:var(--fieldmute);font-size:14px;margin-top:10px}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:baseline;padding-bottom:12px;margin-bottom:26px;border-bottom:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}
+.mast .nm{font-size:24px;margin:0}
+.stamp{color:var(--fieldmute);font-size:14px}
 .stamp b{color:var(--fieldink);font-weight:600}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--fieldink)}
-.fg{padding:12px 4px 12px 0;border-bottom:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}
-.fg:nth-child(odd){padding-right:16px;border-right:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}
-.fg:nth-child(even){padding-left:16px}
-.fg .n{font-size:clamp(30px,3.6vw,44px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 44px;align-items:center}
+.kick{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--fieldmute)}
+.kick b{color:var(--fieldink);font-weight:700}
+.top .chip{color:var(--field)}
+.top .law{color:#ff9a9e}
+h1{margin:10px 0 0;font-size:clamp(32px,4.4vw,54px);text-wrap:balance}
+h1 a{text-decoration:none}
+h1 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.lsum{font-size:17px;margin:14px 0 0;max-width:62ch}
+.lmeta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px}
+.lmeta b{display:block;font:800 28px/1.05 Archivo,"Arial Narrow",sans-serif;font-stretch:72%;white-space:nowrap}
+.lmeta small{font-size:13px;color:var(--fieldmute)}
+.where{margin:12px 0 0;font-size:16px;font-weight:600}
+.where small{font-weight:400;font-size:13px;color:var(--fieldmute)}
+.read{display:inline-block;min-height:44px;margin-top:18px;padding:11px 18px;line-height:22px;border-radius:8px;background:var(--fieldink);color:#173f26;font-weight:700;text-decoration:none}
+.read:hover{background:#ffffff}
+.more{font-size:14px;color:var(--fieldmute);margin-left:12px}
+.art{margin:0;justify-self:end;width:100%;max-width:470px}
+.art svg{display:block;width:100%;height:auto}
+.art.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:color-mix(in srgb,var(--fieldink) 12%,transparent)}
+.art figcaption a{color:inherit}
+.art figcaption{font-size:13px;color:var(--fieldmute);margin-top:4px;text-align:right}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:32px;border-top:2px solid var(--fieldink)}
+.fg{padding:12px 16px 4px;border-left:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}
+.fg:first-child{border-left:0;padding-left:0}
+.fg .n{font-size:clamp(28px,3.2vw,40px);white-space:nowrap;font-variant-numeric:tabular-nums}
 .fg .l{font-size:14px;color:var(--fieldmute)}
 .fg .n.r{color:#ff8a8f}
-@media(max-width:760px){.head{grid-template-columns:1fr}}
+.find{font-size:15px;margin:14px 0 0;color:var(--fieldmute);max-width:80ch}
+@media(max-width:760px){.lead{grid-template-columns:1fr}.art{justify-self:start;max-width:360px}.art figcaption{text-align:left}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.fg:nth-child(3){border-left:0;padding-left:0}.fg:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}}
 </style>
-<header class="band top"><div class="wrap head">
-  <div>
-    <h1 class="disp">Agricultural &amp; tobacco seizure watch</h1>
-    <p class="find" id="finding">Loading the case register…</p>
-    <div class="stamp" id="stamp">Checked daily for new reports in Philippine news outlets.</div>
+<header class="band top"><div class="wrap">
+  <div class="mast"><p class="nm disp">Agricultural &amp; tobacco seizure watch</p><div class="stamp" id="stamp">Checked every morning in Philippine news outlets.</div></div>
+  <div class="lead">
+    <div id="lead">
+      <div class="kick"><b>Latest seizure</b></div>
+      <h1 class="disp">Loading the latest report…</h1>
+    </div>
+    <figure class="art" id="art"></figure>
   </div>
-  <div class="figs" id="figs">
+  <div class="strip" id="figs">
     <div class="fg"><div class="n disp">–</div><div class="l">Reported seizure value</div></div>
     <div class="fg"><div class="n disp">–</div><div class="l">Cases on record</div></div>
     <div class="fg"><div class="n disp">–</div><div class="l">Tobacco · agri &amp; mixed</div></div>
     <div class="fg"><div class="n disp r">–</div><div class="l">Citing RA 12022</div></div>
   </div>
+  <p class="find" id="finding"></p>
 </div></header>
 
 <style>
@@ -225,8 +250,34 @@ const stCls=s=>esc(String(s||'').split(/[ /]/)[0]);
 const COL={Tobacco:'var(--tob)',Agricultural:'var(--agri)',Mixed:'var(--mix)'};
 let cases=[],meta=null,runs=[],open=new Set();
 
-function render(){renderHead();draw();renderRank();renderNews();renderList();renderLog()}
+function render(){renderHead();renderLead();draw();renderRank();renderNews();renderList();renderLog()}
 
+
+function art(cat){
+  const box=(x,y,w,hh,d)=>`<polygon points="${x},${y} ${x+d},${y-d*.6} ${x+w+d},${y-d*.6} ${x+w},${y}" fill="#e6b277"/><polygon points="${x+w},${y} ${x+w+d},${y-d*.6} ${x+w+d},${y+hh-d*.6} ${x+w},${y+hh}" fill="#8f5527"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#c4823f"/><rect x="${x+w*.42}" y="${y}" width="${w*.16}" height="${hh}" fill="#d69a58"/><polygon points="${x+w*.42},${y} ${x+w*.42+d},${y-d*.6} ${x+w*.58+d},${y-d*.6} ${x+w*.58},${y}" fill="#f1c993"/><rect x="${x+10}" y="${y+hh-22}" width="${w*.3}" height="10" fill="#8f5527" opacity=".55"/>`;
+  const sack=(x,y)=>`<path d="M${x} ${y+24}q0-22 22-24h56q22 2 22 24v44q0 26-24 28h-52q-24-2-24-28z" fill="#efe2c2"/><path d="M${x+66} ${y}h12q22 2 22 24v44q0 26-24 28h-10q20-8 20-30v-40q0-20-20-26z" fill="#cfbb8c"/><rect x="${x}" y="${y+40}" width="100" height="9" fill="#2f8a3a"/><path d="M${x+38} ${y+1}l7-15h12l7 15z" fill="#d8c597"/><path d="M${x+40} ${y-14}h22" stroke="#8a7650" stroke-width="3"/>`;
+  let g='';
+  if(cat==='Agricultural'){for(const [x,y] of [[20,172],[130,172],[240,172],[75,96],[185,96],[130,20]])g+=sack(x,y)}
+  else if(cat==='Mixed'){g+=`<polygon points="30,120 60,100 380,100 350,120" fill="#d3693d"/><polygon points="350,120 380,100 380,240 350,262" fill="#7d3218"/><rect x="30" y="120" width="320" height="142" fill="#b4502a"/>`;for(let i=0;i<19;i++)g+=`<rect x="${40+i*16.5}" y="128" width="7" height="126" fill="#9b4222"/>`;g+=`<rect x="30" y="120" width="320" height="8" fill="#c65e33"/>`+sack(150,8)}
+  else{for(const [x,y] of [[30,196],[130,196],[230,196],[80,118],[180,118],[130,40]])g+=box(x,y,100,72,40)}
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Illustration of seized ${esc(String(cat||'').toLowerCase())} cargo"><ellipse cx="205" cy="276" rx="185" ry="12" fill="#000" opacity=".22"/>${g}</svg>`;
+}
+function renderLead(){
+  const sz=cases.filter(c=>c.kind!=='Case development');
+  if(!sz.length)return;
+  const lastSrc=c=>Math.max(0,...(c.sources||[]).map(s=>dnum(s.date||c.date)));
+  const c=[...sz].sort((a,b)=>dnum(b.date)-dnum(a.date)||lastSrc(b)-lastSrc(a))[0];
+  const srcs=[...(c.sources||[])].sort((a,b)=>dnum(b.date)-dnum(a.date)),s=srcs[0]||{},u=safe(s.url);
+  const head=esc(s.title||c.title);
+  $('lead').innerHTML=`<div class="kick"><b>Latest seizure</b><span>${fdate(c.date)}</span><span class="chip c-${esc(c.category)}">${esc(c.category)}</span>${c.aaes?'<span class="law">RA 12022</span>':''}</div><h1 class="disp">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${head}</a>`:head}</h1><p class="lsum">${esc(c.summary)}</p><div class="lmeta">${c.value?`<div><b>${esc(peso(c.value))}</b><small>${esc(c.valueNote||'reported value')}</small></div>`:''}${c.quantity&&c.quantity!=='Not stated'?`<div><b>${esc(String(c.quantity).split(/[;(]/)[0])}</b><small>seized</small></div>`:''}</div><p class="where">${esc(c.location)}<br><small>${esc((c.agencies||[]).join(', '))}</small></p>${u?`<a class="read" href="${esc(u)}" target="_blank" rel="noopener">Read the story and photos at ${esc(s.outlet)}&nbsp;↗</a>`:''}${srcs.length>1?`<span class="more">+${srcs.length-1} more source${srcs.length>2?'s':''} in the master list</span>`:''}`;
+  const fallback=()=>{$('art').className='art';$('art').innerHTML=art(c.category)+`<figcaption>Illustration. ${u?`Photos with the story are at ${esc(s.outlet||'the source')}.`:''}</figcaption>`};
+  const ph=c.photo&&safe(c.photo.url)?c.photo:null;
+  if(!ph){fallback();return}
+  const pu=safe(ph.page);
+  $('art').className='art ph';
+  $('art').innerHTML=`<img alt="${esc(ph.alt||'Official photo of the seizure')}" loading="eager"><figcaption>Photo: ${pu?`<a href="${esc(pu)}" target="_blank" rel="noopener">${esc(ph.credit||'Government agency')}</a>`:esc(ph.credit||'Government agency')}</figcaption>`;
+  const im=$('art').querySelector('img');im.onerror=fallback;im.src=ph.url;
+}
 function renderHead(){
   const sz=cases.filter(c=>c.kind!=='Case development');
   const tot=sz.reduce((a,c)=>a+(+c.value||0),0);
