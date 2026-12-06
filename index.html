@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAES Seizure Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,600..900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an enforcement docket a lawyer scans every morning
+   IDEA a cargo manifest and seizure register: stencilled condensed headings, ruled ledger lines, paddy-green field
+   PICTURE monthly seizure value as stacked bars, with the year's largest hauls ranked beside it
+   COLOUR deep paddy green field, white ground, cured-leaf brown for tobacco, leaf green for farm goods, flag red for RA 12022
+   TYPE Archivo condensed 800 for headings and figures + Public Sans text
+   LAYOUT green band (title + 4 figures), chart 2/3 + ranking 1/3, then tabbed register; phone stacks title, figures, chart, ranking */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1210);--ink:light-dark(#121a14,#ebefe8);--mute:light-dark(#5a6459,#a3ada0);--line:light-dark(#dde3da,#263029);--soft:light-dark(#f3f6f1,#151b17);--field:light-dark(#173f26,#10291a);--fieldink:#f2f6ef;--fieldmute:light-dark(#b9cdb9,#9fb6a2);--agri:light-dark(#2f8a3a,#6fc77a);--tob:light-dark(#a65d22,#e09a5c);--mix:light-dark(#857f2f,#cfc76c);--red:light-dark(#c8102e,#ff6b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(22px,3.4vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:Archivo,"Arial Narrow",system-ui,sans-serif;font-stretch:72%;font-weight:800;letter-spacing:-.01em;line-height:1.02}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--agri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);color:var(--fieldink)}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{margin:0;font-size:clamp(38px,5.4vw,62px);text-wrap:balance}
+.find{font-size:17px;margin:14px 0 0;max-width:60ch;color:var(--fieldink)}
+.stamp{color:var(--fieldmute);font-size:14px;margin-top:10px}
+.stamp b{color:var(--fieldink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--fieldink)}
+.fg{padding:12px 4px 12px 0;border-bottom:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}
+.fg:nth-child(odd){padding-right:16px;border-right:1px solid color-mix(in srgb,var(--fieldink) 28%,transparent)}
+.fg:nth-child(even){padding-left:16px}
+.fg .n{font-size:clamp(30px,3.6vw,44px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg .l{font-size:14px;color:var(--fieldmute)}
+.fg .n.r{color:#ff8a8f}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+</style>
+<header class="band top"><div class="wrap head">
+  <div>
+    <h1 class="disp">Agricultural &amp; tobacco seizure watch</h1>
+    <p class="find" id="finding">Loading the case register…</p>
+    <div class="stamp" id="stamp">Checked daily for new reports in Philippine news outlets.</div>
+  </div>
+  <div class="figs" id="figs">
+    <div class="fg"><div class="n disp">–</div><div class="l">Reported seizure value</div></div>
+    <div class="fg"><div class="n disp">–</div><div class="l">Cases on record</div></div>
+    <div class="fg"><div class="n disp">–</div><div class="l">Tobacco · agri &amp; mixed</div></div>
+    <div class="fg"><div class="n disp r">–</div><div class="l">Citing RA 12022</div></div>
+  </div>
+</div></header>
+
+<style>
+.viz{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px 44px;align-items:start}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:6px}
+h2{margin:0;font-size:clamp(24px,2.6vw,30px)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;height:320px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Public Sans",system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .v{fill:var(--ink);font:700 15px Archivo,"Arial Narrow",sans-serif;font-stretch:72%}
+.cnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.rank h3{margin:0 0 4px;font-size:22px}
+.rank .sub{font-size:14px;color:var(--mute);margin:0 0 10px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.rk:hover .rt{text-decoration:underline}
+.rt{font-size:14px;line-height:1.3}
+.rt small{display:block;color:var(--mute);font-size:13px}
+.rv{font:800 20px Archivo,"Arial Narrow",sans-serif;font-stretch:72%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.rb{grid-column:1/-1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.rb i{display:block;height:100%;border-radius:3px}
+.isl{margin-top:18px}
+.isl .bar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--soft)}
+.isl .bar i{display:block;height:100%}
+.isl .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:6px}
+.isl .lg b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.viz{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap viz">
+  <div>
+    <div class="ch"><h2 class="disp" id="chTitle">Reported seizure value by month</h2>
+      <div class="key"><span><i style="background:var(--tob)"></i>Tobacco</span><span><i style="background:var(--agri)"></i>Agricultural</span><span><i style="background:var(--mix)"></i>Mixed cargo</span></div></div>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Monthly reported seizure value"></svg></div>
+    <p class="cnote">Values as first reported by the agency or outlet, often estimates. Case filings and court rulings add no new value.</p>
+  </div>
+  <aside class="rank">
+    <h3 class="disp">Largest hauls, last 12 months</h3>
+    <p class="sub">Tap one to open its sources</p>
+    <div id="rank"></div>
+    <div class="isl"><div class="bar" id="islBar"></div><div class="lg" id="islLg"></div></div>
+  </aside>
+</div></section>
+
+<style>
+.reg{background:var(--soft);border-top:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:max-content;max-width:100%}
+.tabs button{flex:none;background:none;border:0;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer;color:var(--mute);border-radius:7px}
+.tabs button[aria-selected=true]{background:var(--field);color:var(--fieldink)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.bar2 input,.bar2 select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 12px}
+.bar2 input{flex:1 1 240px}
+.btn{min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 16px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.count{font-size:14px;color:var(--mute);margin:0 0 12px}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--bg)}
+.c-Tobacco{background:var(--tob)}.c-Agricultural{background:var(--agri)}.c-Mixed{background:var(--mix)}
+.law{color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+.new{background:var(--red);color:var(--bg);font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:10px;color:var(--mute);text-align:center;background:var(--bg)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 20px}
+[hidden]{display:none!important}
+</style>
+<main class="band reg"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-news" aria-selected="true" data-p="news">Latest news</button>
+    <button role="tab" id="t-list" aria-selected="false" data-p="list">Master list</button>
+    <button role="tab" id="t-log" aria-selected="false" data-p="log">Update log</button>
+  </div>
+
+<style>
+.day{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 22px;padding:16px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.dd{line-height:1}
+.dd b{display:block;font:800 44px Archivo,"Arial Narrow",sans-serif;font-stretch:72%}
+.dd span{display:block;font-size:13px;color:var(--mute);margin-top:4px;white-space:nowrap}
+.it{padding:0 0 14px}
+.it:last-child{padding-bottom:0}
+.it .src{font-size:13px;color:var(--mute);font-weight:600}
+.it a.hl{display:inline-block;font-weight:700;font-size:18px;line-height:1.3;text-decoration:none;margin:1px 0 2px}
+.it a.hl:hover{text-decoration:underline}
+.it .meta{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--mute)}
+.it .meta b{color:var(--ink);white-space:nowrap;font:800 17px Archivo,"Arial Narrow",sans-serif;font-stretch:72%}
+@media(max-width:600px){.day{grid-template-columns:56px minmax(0,1fr);gap:0 14px}.dd b{font-size:34px}.panel{padding:4px 14px}}
+</style>
+  <section id="p-news" role="tabpanel">
+    <div class="bar2">
+      <select id="nWin" aria-label="Time window"><option value="14">Last 14 days</option><option value="45" selected>Last 45 days</option><option value="120">Last 4 months</option><option value="9999">All reports</option></select>
+      <select id="nCat" aria-label="Category"><option value="">All categories</option><option>Tobacco</option><option>Agricultural</option><option>Mixed</option></select>
+    </div>
+    <p class="count" id="nCount"></p>
+    <div class="panel" id="feed"><div class="empty">Loading reports…</div></div>
+  </section>
+
+<style>
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:12px 10px 8px}
+td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.num{font:800 19px Archivo,"Arial Narrow",sans-serif;font-stretch:72%;font-variant-numeric:tabular-nums}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--soft)}
+tr.row[aria-expanded=true] td{background:var(--soft);border-bottom-color:transparent}
+tr.row td.t b{display:block;line-height:1.3;margin-bottom:4px}
+.st{font-size:13px;white-space:nowrap;font-weight:600}
+.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--mute)}
+.st.Convicted::before,.st.Forfeited::before,.st.Donated::before{background:var(--agri)}
+.st.Complaint::before{background:var(--red)}
+.st.Dismissed::before{background:var(--tob)}
+tr.det td{background:var(--soft);font-size:15px;padding-top:0}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px 28px;padding:6px 0 4px;border-top:1px dashed var(--line)}
+.dg dl{margin:0}
+.dg dt{font-size:13px;color:var(--mute);margin-top:8px}
+.dg dd{margin:0}
+.dg ul{margin:4px 0 0;padding-left:18px}
+.dg li{margin-bottom:4px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font:400 13px "Public Sans",sans-serif;text-align:left;flex:none}.stack td.t{display:block;text-align:left}.stack td.t::before{display:none}.stack tr.det{display:block}.stack tr.det td{display:block;text-align:left}.stack tr.det td::before{display:none}}
+</style>
+  <section id="p-list" role="tabpanel" hidden>
+    <div class="bar2">
+      <input id="q" type="search" placeholder="Search place, commodity, agency, outlet…" aria-label="Search cases">
+      <select id="fCat" aria-label="Category"><option value="">All categories</option><option>Tobacco</option><option>Agricultural</option><option>Mixed</option></select>
+      <select id="fIsl" aria-label="Island group"><option value="">All island groups</option><option>Luzon</option><option>Visayas</option><option>Mindanao</option><option>Multiple</option></select>
+      <select id="fSt" aria-label="Status"><option value="">Any status</option></select>
+      <select id="fLaw" aria-label="Legal basis"><option value="">Any legal basis</option><option value="y">Cites RA 12022</option></select>
+      <select id="fSort" aria-label="Sort"><option value="date">Newest first</option><option value="old">Oldest first</option><option value="val">Largest value</option></select>
+      <button class="btn" id="copy" type="button">Copy as CSV</button>
+    </div>
+    <p class="count" id="lCount"></p>
+    <div class="panel scroll"><table class="stack">
+      <thead><tr><th>Date</th><th>Case</th><th>Location</th><th class="num">Value</th><th>Status</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5"><div class="empty">Loading cases…</div></td></tr></tbody>
+    </table></div>
+  </section>
+
+<style>
+.log{padding:0;margin:0;list-style:none}
+.log li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px}
+.log li:first-child{border-top:0}
+.log b{white-space:nowrap}
+.log span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.log li{grid-template-columns:1fr}}
+</style>
+  <section id="p-log" role="tabpanel" hidden>
+    <p class="count" style="margin-top:18px">A scheduled task searches Philippine news every morning for new seizures of farm goods and tobacco, and for case filings and court rulings, then adds them here. Days with nothing new are logged too.</p>
+    <div class="panel"><ul class="log" id="log"><li><span>Loading…</span></li></ul></div>
+  </section>
+</div></main>
+
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pd=s=>{const m=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s||'');return m?{y:+m[1],m:+m[2],d:m[3]?+m[3]:0}:null};
+const fdate=s=>{const p=pd(s);if(!p)return esc(s||'');return (p.d?p.d+' ':'')+MON[p.m-1]+' '+p.y};
+const peso=v=>{if(v==null||isNaN(v))return '—';const a=Math.abs(v);if(a>=1e9)return '₱'+(v/1e9).toFixed(a>=1e10?1:2).replace(/\.?0+$/,'')+'B';if(a>=1e6)return '₱'+(v/1e6).toFixed(a>=1e8?0:1).replace(/\.0$/,'')+'M';if(a>=1e3)return '₱'+Math.round(v/1e3)+'K';return '₱'+v};
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const dnum=s=>{const p=pd(s);return p?Date.UTC(p.y,p.m-1,p.d||1)/864e5:0};
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const stCls=s=>esc(String(s||'').split(/[ /]/)[0]);
+const COL={Tobacco:'var(--tob)',Agricultural:'var(--agri)',Mixed:'var(--mix)'};
+let cases=[],meta=null,runs=[],open=new Set();
+
+function render(){renderHead();draw();renderRank();renderNews();renderList();renderLog()}
+
+function renderHead(){
+  const sz=cases.filter(c=>c.kind!=='Case development');
+  const tot=sz.reduce((a,c)=>a+(+c.value||0),0);
+  const tob=cases.filter(c=>c.category==='Tobacco').length,ag=cases.length-tob;
+  const f=$('figs').querySelectorAll('.n');
+  f[0].textContent=peso(tot);f[1].textContent=cases.length;f[2].textContent=tob+' · '+ag;f[3].textContent=cases.filter(c=>c.aaes).length;
+  if(!cases.length){$('finding').textContent='No cases in the register yet.';return}
+  const t=dnum(today()),recent=sz.filter(c=>t-dnum(c.date)<=30);
+  const rv=recent.reduce((a,c)=>a+(+c.value||0),0);
+  const big=[...recent].sort((a,b)=>(b.value||0)-(a.value||0))[0];
+  $('finding').textContent=recent.length?`${recent.length} seizures worth about ${peso(rv)} were reported in the last 30 days.${big?` Largest: ${big.title.replace(/\.$/,'')}.`:''}`:'No new seizures reported in the last 30 days.';
+  const lc=meta&&meta.lastChecked;
+  $('stamp').innerHTML=lc?`Last checked <b>${fdate(lc)}</b>${meta.lastNote?' · '+esc(meta.lastNote):''}. Updates every morning.`:'Updates every morning.';
+}
+
+function draw(){
+  const s=$('svg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const tp=pd(today()),N=W<520?9:15,months=[];
+  for(let i=N-1;i>=0;i--){let y=tp.y,m=tp.m-i;while(m<1){m+=12;y--}months.push({y,m,Tobacco:0,Agricultural:0,Mixed:0,n:0})}
+  for(const c of cases){if(c.kind==='Case development'||!c.value)continue;const p=pd(c.date);const b=p&&months.find(o=>o.y===p.y&&o.m===p.m);if(b){b[c.category]=(b[c.category]||0)+ +c.value;b.n++}}
+  const tot=b=>b.Tobacco+b.Agricultural+b.Mixed,mx=Math.max(1,...months.map(tot));
+  const step=[1e7,2.5e7,5e7,1e8,2.5e8,5e8,1e9,2e9,2.5e9,5e9,1e10].find(v=>mx/v<=4)||2e10,top=Math.ceil(mx/step)*step;
+  const L=W<520?44:54,R=4,T=26,B=44,cw=(W-L-R)/N,bw=Math.min(44,cw*.66),y=v=>T+(H-T-B)*(1-v/top);
+  let o='';
+  for(let v=0;v<=top+1;v+=step){o+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"${v?'':' stroke-width="2" style="stroke:var(--ink)"'}/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v?esc(peso(v)):'₱0'}</text>`}
+  const best=months.reduce((a,b)=>tot(b)>tot(a)?b:a,months[0]);
+  months.forEach((b,i)=>{const x=L+cw*i+(cw-bw)/2;let acc=0;
+    for(const k of ['Agricultural','Mixed','Tobacco']){if(!b[k])continue;const y0=y(acc),y1=y(acc+b[k]);o+=`<rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(1.5,y0-y1-(acc?1:0))}" fill="${COL[k]}"><title>${MON[b.m-1]} ${b.y} ${k}: ${esc(peso(b[k]))}</title></rect>`;acc+=b[k]}
+    if(b===best&&acc)o+=`<text class="v" x="${x+bw/2}" y="${y(acc)-8}" text-anchor="middle">${esc(peso(acc))}</text>`;
+    if(b.n&&W>=520&&b!==best)o+=`<text x="${x+bw/2}" y="${y(acc)-6}" text-anchor="middle" style="font-size:12px">${b.n}</text>`;
+    if(W>=520||(N-1-i)%2===0)o+=`<text x="${x+bw/2}" y="${H-B+20}" text-anchor="middle">${MON[b.m-1]}</text>`;
+    if(b.m===1||i===0)o+=`<text x="${x+bw/2}" y="${H-B+36}" text-anchor="middle" style="fill:var(--ink)">${b.y}</text>`});
+  s.innerHTML=o;
+  $('chTitle').textContent=best&&tot(best)?`${MON[best.m-1]} ${best.y} was the heaviest month: ${peso(tot(best))} seized`:'Reported seizure value by month';
+}
+const ro=new ResizeObserver(draw);ro.observe($('fig'));
+
+function renderRank(){
+  const t=dnum(today()),yr=cases.filter(c=>c.kind!=='Case development'&&c.value&&t-dnum(c.date)<=365);
+  const top=[...yr].sort((a,b)=>b.value-a.value).slice(0,6),mx=top[0]?top[0].value:1;
+  $('rank').innerHTML=top.length?top.map(c=>{const u=safe((c.sources||[])[0]?.url);const place=String(c.location||'').split(/[;(]/)[0];return `<a class="rk" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:''}><span class="rt">${esc(place)}<small>${fdate(c.date)} · ${esc((c.commodities||[]).slice(0,2).join(', '))}</small></span><span class="rv">${esc(peso(c.value))}</span><span class="rb"><i style="width:${Math.max(2,c.value/mx*100).toFixed(1)}%;background:${COL[c.category]||'var(--mute)'}"></i></span></a>`}).join(''):'<p class="sub">No seizures in the last 12 months.</p>';
+  const isl={Luzon:0,Visayas:0,Mindanao:0};for(const c of yr)if(c.island in isl)isl[c.island]+=c.value;
+  const sum=Object.values(isl).reduce((a,b)=>a+b,0)||1,ic={Luzon:'color-mix(in srgb,var(--ink) 72%,var(--bg))',Visayas:'var(--mix)',Mindanao:'var(--tob)'};
+  $('islBar').innerHTML=Object.entries(isl).map(([k,v])=>v?`<i style="width:${(v/sum*100).toFixed(1)}%;background:${ic[k]}" title="${k}"></i>`:'').join('');
+  $('islLg').innerHTML='<span>By island group:</span>'+Object.entries(isl).map(([k,v])=>`<span><b>${k}</b> ${esc(peso(v))}</span>`).join('');
+}
+
+function renderNews(){
+  const win=+$('nWin').value,cat=$('nCat').value,t=dnum(today()),items=[];
+  for(const c of cases){if(cat&&c.category!==cat)continue;for(const s of (c.sources||[])){const d=s.date||c.date;if(t-dnum(d)<=win)items.push({s,c,d})}}
+  items.sort((a,b)=>dnum(b.d)-dnum(a.d)||String(b.d).length-String(a.d).length);
+  $('nCount').textContent=`${items.length} article${items.length===1?'':'s'} on ${new Set(items.map(i=>i.c.id)).size} cases`;
+  if(!items.length){$('feed').innerHTML='<div class="empty" style="margin:16px 0">No reports in this window. Try a longer one.</div>';return}
+  const groups=[];for(const it of items){const g=groups[groups.length-1];if(g&&g.d===it.d)g.a.push(it);else groups.push({d:it.d,a:[it]})}
+  const isNew=c=>c.addedAt&&t-dnum(c.addedAt)<=2;
+  $('feed').innerHTML=groups.map(g=>{const p=pd(g.d),ago=t-dnum(g.d);const sub=p&&p.d?MON[p.m-1]+(p.y!==pd(today()).y?' '+p.y:''):'';return `<div class="day"><div class="dd"><b>${p&&p.d?p.d:esc(MON[(p?.m||1)-1])}</b><span>${esc(sub||p?.y||'')}${ago<=0?' · today':ago===1?' · yesterday':''}</span></div><div>${g.a.map(({s,c})=>{const u=safe(s.url);return `<div class="it"><div class="src">${esc(s.outlet)}</div>${u?`<a class="hl" href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title||c.title)}</a>`:`<b>${esc(s.title||c.title)}</b>`}<div class="meta"><span class="chip c-${esc(c.category)}">${esc(c.category)}</span>${c.value?`<b>${esc(peso(c.value))}</b>`:''}<span>${esc(c.location)}</span>${c.aaes?'<span class="law">RA 12022</span>':''}${isNew(c)?'<span class="new">New</span>':''}</div></div>`}).join('')}</div></div>`}).join('');
+}
+
+function filtered(){
+  const q=$('q').value.trim().toLowerCase(),cat=$('fCat').value,isl=$('fIsl').value,st=$('fSt').value,law=$('fLaw').value,so=$('fSort').value;
+  const a=cases.filter(c=>(!cat||c.category===cat)&&(!isl||c.island===isl)&&(!st||c.status===st)&&(!law||c.aaes)&&(!q||JSON.stringify([c.title,c.location,c.commodities,c.agencies,c.legal,c.summary,c.quantity,(c.sources||[]).map(s=>s.outlet+' '+s.title)]).toLowerCase().includes(q)));
+  a.sort(so==='val'?(x,y)=>(y.value||0)-(x.value||0):so==='old'?(x,y)=>dnum(x.date)-dnum(y.date):(x,y)=>dnum(y.date)-dnum(x.date));
+  return a;
+}
+function renderList(){
+  const sts=[...new Set(cases.map(c=>c.status))].sort(),sel=$('fSt'),cur=sel.value;
+  sel.innerHTML='<option value="">Any status</option>'+sts.map(s=>`<option${s===cur?' selected':''}>${esc(s)}</option>`).join('');
+  const a=filtered(),t=dnum(today());
+  const v=a.filter(c=>c.kind!=='Case development').reduce((s,c)=>s+(+c.value||0),0);
+  $('lCount').textContent=`${a.length} of ${cases.length} cases · ${peso(v)} in reported seizures · tap a row for details and sources`;
+  if(!a.length){$('rows').innerHTML='<tr><td colspan="5"><div class="empty">No cases match these filters.</div></td></tr>';return}
+  $('rows').innerHTML=a.map(c=>{const o=open.has(c.id);return `<tr class="row" data-id="${esc(c.id)}" aria-expanded="${o}" tabindex="0"><td class="d" data-l="Date">${fdate(c.date)}</td><td class="t" data-l="Case"><b>${esc(c.title)}${c.addedAt&&t-dnum(c.addedAt)<=2?'<span class="new">New</span>':''}</b><span class="chip c-${esc(c.category)}">${esc(c.category)}</span> <span style="color:var(--mute);font-size:14px">${esc((c.commodities||[]).join(', '))}</span>${c.aaes?' <span class="law">RA 12022</span>':''}</td><td data-l="Location">${esc(c.location)}</td><td class="num" data-l="Value">${c.value?esc(peso(c.value)):(c.kind==='Case development'?'<span style="color:var(--mute);font:500 13px Public Sans,sans-serif">filing</span>':'—')}</td><td data-l="Status"><span class="st ${stCls(c.status)}">${esc(c.status)}</span></td></tr>${o?detail(c):''}`}).join('');
+}
+function detail(c){
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+  return `<tr class="det"><td colspan="5"><div class="dg"><dl>${row('What happened',esc(c.summary))}${row('Quantity',esc(c.quantity))}${row('Value note',esc(c.valueNote))}${row('Date note',esc(c.dateNote))}</dl><dl>${row('Agencies',esc((c.agencies||[]).join(', ')))}${row('Legal basis cited',esc(c.legal))}${row('Island group',esc(c.island))}${row('Type',esc(c.kind))}</dl><dl><dt>Sources</dt><dd><ul>${(c.sources||[]).map(s=>{const u=safe(s.url);return `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)} <span style="color:var(--mute)">· ${esc(s.outlet)}, ${fdate(s.date)}</span></li>`}).join('')}</ul></dd></dl></div></td></tr>`;
+}
+$('rows').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr.row');if(!r)return;const id=r.dataset.id;open.has(id)?open.delete(id):open.add(id);renderList()});
+$('rows').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr.row')){e.preventDefault();e.target.click()}});
+
+function renderLog(){
+  if(!runs.length){$('log').innerHTML='<li><span>No update runs logged yet.</span></li>';return}
+  $('log').innerHTML=[...runs].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(r=>`<li><b>${fdate(r.date)}</b><div>${r.count??(r.added||[]).length} added${(r.updated||[]).length?`, ${(r.updated||[]).length} updated`:''}<br><span>${esc(r.note)}</span></div></li>`).join('');
+}
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of document.querySelectorAll('.tabs button')){const on=x===b;x.setAttribute('aria-selected',on);$('p-'+x.dataset.p).hidden=!on}try{localStorage.setItem('aaes-tab',b.dataset.p)}catch(_){}});
+try{const t=localStorage.getItem('aaes-tab');if(t&&$('t-'+t))$('t-'+t).click()}catch(_){}
+for(const id of ['nWin','nCat'])$(id).addEventListener('change',renderNews);
+for(const id of ['fCat','fIsl','fSt','fLaw','fSort'])$(id).addEventListener('change',renderList);
+let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(renderList,150)});
+$('copy').addEventListener('click',async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Date','Category','Type','Title','Commodities','Location','Island group','Agencies','Quantity','Value (PHP)','Legal basis','RA 12022 cited','Status','Sources'].map(q).join(',')].concat(filtered().map(c=>[c.date,c.category,c.kind,c.title,(c.commodities||[]).join('; '),c.location,c.island,(c.agencies||[]).join('; '),c.quantity,c.value??'',c.legal,c.aaes?'Yes':'No',c.status,(c.sources||[]).map(s=>s.outlet+': '+s.url).join(' | ')].map(q).join(',')));
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('copy').textContent='Copied '+(lines.length-1)+' rows'}catch(_){$('copy').textContent='Copy blocked'}
+  setTimeout(()=>$('copy').textContent='Copy as CSV',2500);
+});
+
+let live=false;
+const fail=m=>{if(cases.length)return;$('feed').innerHTML=`<div class="empty" style="margin:16px 0">${esc(m)}</div>`;$('rows').innerHTML=`<tr><td colspan="5"><div class="empty">${esc(m)}</div></td></tr>`;$('finding').textContent=m};
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||live||!Array.isArray(j.cases))return;cases=j.cases;meta=j.meta||null;runs=Array.isArray(j.runs)?j.runs:[];render()}).catch(()=>{});
+(async()=>{
+  const db=window.claude?await window.claude.use('db'):null;
+  if(!db){setTimeout(()=>fail('The case register could not be loaded.'),6000);return}
+  let tm=setTimeout(()=>fail('The case register can\'t be reached yet. It will appear when the connection returns.'),10000);
+  db.collection('cases').onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(s.empty&&cases.length&&!live)return;live=true;cases=s.docs.map(d=>({...d.data(),id:d.id}));render()},e=>{clearTimeout(tm);fail('The case register could not be loaded.')});
+  db.doc('meta/status').onSnapshot(s=>{if(s.exists){meta=s.data();renderHead()}},()=>{});
+  db.collection('runs').onSnapshot(s=>{if(!s.empty){runs=s.docs.map(d=>d.data());renderLog()}},()=>{});
+})();
+}
+</script>
+</body>
+</html>
