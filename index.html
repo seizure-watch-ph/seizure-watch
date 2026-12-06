@@ -70,8 +70,17 @@ h1 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underlin
 .read:hover{background:var(--ink);color:var(--bg)}
 .more{font-size:14px;color:var(--mute);margin-left:12px}
 .art{margin:0}
+.lead.nophoto{grid-template-columns:1fr}
+.lead.nophoto .art{display:none}
+.lead.nophoto h1{max-width:26ch;font-size:clamp(32px,4.6vw,54px)}
+.lead.nophoto .dek{font-size:19px}
+.lead.nophoto #lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 56px;align-items:end}
+.lead.nophoto .lf{border-left:1px solid var(--line);padding-left:28px}
+.lead.nophoto .lf .facts{margin-top:0;padding-top:0;border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.lead.nophoto .lf .more{display:block;margin:10px 0 0}
+@media(max-width:820px){.lead.nophoto #lead{grid-template-columns:1fr}.lead.nophoto .lf{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+
 .art .frame{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
-.art svg{width:92%;height:auto}
 .art img{width:100%;height:100%;object-fit:cover;display:block}
 .art figcaption{font-size:13px;color:var(--mute);margin-top:8px}
 .art figcaption a{color:inherit}
@@ -91,9 +100,9 @@ h1 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underlin
 </style>
 <main>
 <div class="wrap">
-  <section class="lead" aria-label="Latest seizure">
+  <section class="lead nophoto" aria-label="Latest seizure">
     <div id="lead"><div class="kick"><span class="label">Latest seizure</span></div><h1 class="serif">Loading the latest report…</h1></div>
-    <figure class="art" id="art"><div class="frame"></div></figure>
+    <figure class="art" id="art"></figure>
   </section>
   <div class="figs" id="figs">
     <div class="fg"><div class="n">–</div><div class="l">Reported seizure value on record</div></div>
@@ -307,15 +316,6 @@ function renderHead(){
   $('stamp').innerHTML=lc?`Last updated <b>${fdate(lc)}</b> · ${esc(meta.lastNote||'')}`:'Updated every morning';
 }
 
-function art(cat){
-  const box=(x,y,w,hh,d)=>`<polygon points="${x},${y} ${x+d},${y-d*.6} ${x+w+d},${y-d*.6} ${x+w},${y}" fill="#e3b07a"/><polygon points="${x+w},${y} ${x+w+d},${y-d*.6} ${x+w+d},${y+hh-d*.6} ${x+w},${y+hh}" fill="#94603a"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="#c48a52"/><rect x="${x+w*.42}" y="${y}" width="${w*.16}" height="${hh}" fill="#d6a068"/><polygon points="${x+w*.42},${y} ${x+w*.42+d},${y-d*.6} ${x+w*.58+d},${y-d*.6} ${x+w*.58},${y}" fill="#f0cc9c"/>`;
-  const sack=(x,y)=>`<path d="M${x} ${y+24}q0-22 22-24h56q22 2 22 24v44q0 26-24 28h-52q-24-2-24-28z" fill="#ece0c4"/><path d="M${x+66} ${y}h12q22 2 22 24v44q0 26-24 28h-10q20-8 20-30v-40q0-20-20-26z" fill="#cdbd94"/><rect x="${x}" y="${y+40}" width="100" height="8" fill="#3f7a48"/><path d="M${x+38} ${y+1}l7-15h12l7 15z" fill="#d6c59b"/>`;
-  let g='';
-  if(cat==='Agricultural'){for(const [x,y] of [[20,172],[130,172],[240,172],[75,96],[185,96],[130,20]])g+=sack(x,y)}
-  else if(cat==='Mixed'){g+=`<polygon points="30,120 60,100 380,100 350,120" fill="#c86a45"/><polygon points="350,120 380,100 380,240 350,262" fill="#7a3a22"/><rect x="30" y="120" width="320" height="142" fill="#a9523a"/>`;for(let i=0;i<19;i++)g+=`<rect x="${40+i*16.5}" y="128" width="7" height="126" fill="#94462f"/>`;g+=sack(150,8)}
-  else{for(const [x,y] of [[30,196],[130,196],[230,196],[80,118],[180,118],[130,40]])g+=box(x,y,100,72,40)}
-  return `<svg viewBox="0 0 410 300" role="img" aria-label="Illustration of seized ${esc(String(cat||'').toLowerCase())} cargo"><ellipse cx="205" cy="276" rx="185" ry="10" fill="#000" opacity=".12"/>${g}</svg>`;
-}
 function renderLead(){
   const sz=cases.filter(c=>c.kind!=='Case development');
   if(!sz.length)return;
@@ -323,8 +323,8 @@ function renderLead(){
   const c=[...sz].sort((a,b)=>dnum(b.date)-dnum(a.date)||lastSrc(b)-lastSrc(a))[0];
   const srcs=[...(c.sources||[])].sort((a,b)=>dnum(b.date)-dnum(a.date)),s=srcs[0]||{},u=safe(s.url);
   const head=esc(s.title||c.title),qty=c.quantity&&c.quantity!=='Not stated'?String(c.quantity).split(/[;(]/)[0]:'';
-  $('lead').innerHTML=`<div class="kick"><span class="label">Latest seizure</span><span>${fdate(c.date)}</span><span class="chip c-${esc(c.category)}">${esc(c.category)}</span>${c.aaes?'<span class="law">RA 12022</span>':''}</div><h1 class="serif">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${head}</a>`:head}</h1><p class="dek">${esc(c.summary)}</p><div class="facts">${c.value?`<div><b>${esc(peso(c.value))}</b>${esc(c.valueNote||'Reported value')}</div>`:''}${qty?`<div><b>${esc(qty)}</b>Seized</div>`:''}<div><b>${esc(c.status)}</b>Status</div></div><p class="where">${esc(c.location)} <span>· ${esc((c.agencies||[]).join(', '))}</span></p>${u?`<a class="read" href="${esc(u)}" target="_blank" rel="noopener">Read the full report at ${esc(s.outlet)}&nbsp;↗</a>`:''}${srcs.length>1?`<span class="more">${srcs.length-1} more source${srcs.length>2?'s':''} in the master list</span>`:''}`;
-  const fallback=()=>{$('art').innerHTML=`<div class="frame">${art(c.category)}</div><figcaption>Illustration${u?`. Photos accompany the report at ${esc(s.outlet||'the source')}.`:'.'}</figcaption>`};
+  $('lead').innerHTML=`<div class="lt"><div class="kick"><span class="label">Latest seizure</span><span>${fdate(c.date)}</span><span class="chip c-${esc(c.category)}">${esc(c.category)}</span>${c.aaes?'<span class="law">RA 12022</span>':''}</div><h1 class="serif">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${head}</a>`:head}</h1><p class="dek">${esc(c.summary)}</p></div><div class="lf"><div class="facts">${c.value?`<div><b>${esc(peso(c.value))}</b>${esc(c.valueNote||'Reported value')}</div>`:''}${qty?`<div><b>${esc(qty)}</b>Seized</div>`:''}<div><b>${esc(c.status)}</b>Status</div></div><p class="where">${esc(c.location)} <span>· ${esc((c.agencies||[]).join(', '))}</span></p>${u?`<a class="read" href="${esc(u)}" target="_blank" rel="noopener">Read the full report at ${esc(s.outlet)}&nbsp;↗</a>`:''}${srcs.length>1?`<span class="more">${srcs.length-1} more source${srcs.length>2?'s':''} in the master list</span>`:''}</div>`;
+  const lead=document.querySelector('.lead');const fallback=()=>{$('art').innerHTML='';lead.classList.add('nophoto')};lead.classList.remove('nophoto');
   const ph=c.photo&&safe(c.photo.url)?c.photo:null;
   if(!ph){fallback();return}
   const pu=safe(ph.page);
