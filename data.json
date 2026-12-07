@@ -1,7 +1,7 @@
 {
- "exportedAt": "2026-12-07T18:35:00+08:00",
+ "exportedAt": "2026-12-08T07:45:00+08:00",
  "meta": {
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2026-12-08",
   "lastNote": "73 cases on record"
  },
  "runs": [
@@ -52,6 +52,16 @@
     "2026-11-27-negros-murcia"
    ],
    "note": "Evening update: added the NMIS meat seizures in Tarlac City and Cebu; another source added to the Murcia case. No new tobacco seizures reported since the morning update. Run by hand as the 6:13 p.m. automatic run did not save."
+  },
+  {
+   "date": "2026-12-08",
+   "count": 0,
+   "added": [],
+   "updated": [
+    "2026-11-25-bulacan-cigarette-factories",
+    "2026-12-06-gensan-tambler"
+   ],
+   "note": "Morning update: no new seizures reported since last evening. Added BusinessWorld's Mindanao round-up to the General Santos case and BOC Commissioner Mendoza's Dec. 2 inspection to the Bulacan factories case. Run by hand after the 7:13 a.m. automatic run did not save."
   }
  ],
  "cases": [
@@ -293,13 +303,19 @@
    "legal": "Three BOC Letters of Authority; possible administrative/criminal cases",
    "aaes": false,
    "status": "Under investigation",
-   "summary": "Operations on 25 and 27 Nov 2026 following an informant's tip. BOC Commissioner Mendoza inspected the goods on 2 Dec.",
+   "summary": "Operations on 25 and 27 Nov 2026 following an informant's tip. BOC Commissioner Mendoza inspected the goods on 2 Dec. BOC Commissioner Mendoza inspected the seized cigarettes and manufacturing equipment on Dec. 2 and said BOC will go after the syndicates behind them.",
    "sources": [
     {
      "outlet": "Morning Standard",
      "title": "Mendoza, Bathan and Zurbito unleash crackdown on illegal cigarette factories",
      "url": "https://www.morningstandardph.com/2026/12/02/mendoza-bathan-and-zurbito-unleash-crackdown-on-illegal-cigarette-factories/",
      "date": "2026-12-02"
+    },
+    {
+     "outlet": "Morning Standard",
+     "title": "BOC chief declares war on illegal cigarette trade after Bulacan inspection",
+     "url": "https://www.morningstandardph.com/2026/12/07/smugglers-beware-of-mendoza-boc-chief-declares-war-on-illegal-cigarette-trade-targets-the-syndicates-behind-the-billion-peso-underground-industry/",
+     "date": "2026-12-07"
     }
    ],
    "lat": 14.96,
@@ -2436,12 +2452,18 @@
    "legal": "RA 10863 (Customs Modernization and Tariff Act)",
    "aaes": false,
    "status": "Seized",
-   "summary": "Acting on a tip about illegal loading, General Santos City maritime police found suspected smuggled cigarettes being transferred to a refrigerated truck on Sunday morning. Five people who could not show import papers or proof of ownership were arrested.",
+   "summary": "Acting on a tip about illegal loading, General Santos City maritime police found suspected smuggled cigarettes being transferred to a refrigerated truck on Sunday morning. Five people who could not show import papers or proof of ownership were arrested. BusinessWorld reports the cigarettes at about ₱4.6M.",
    "sources": [
     {
      "outlet": "Pulis Serbis Balita (PNP)",
      "title": "Php4.36M halaga ng hinihinalang smuggled na sigarilyo, nasabat ng PNP sa General Santos City; limang suspek, arestado",
      "url": "https://psbalita.com/php4-36m-halaga-ng-hinihinalang-smuggled-na-sigarilyo-nasabat-ng-pnp-sa-general-santos-city-limang-suspek-arestado/",
+     "date": "2026-12-07"
+    },
+    {
+     "outlet": "BusinessWorld",
+     "title": "P15-M smuggled cigarettes seized in Mindanao",
+     "url": "https://bworldonline.com/the-nation/2026/12/07/799376/p15-m-smuggled-cigarettes-seized-in-mindanao/",
      "date": "2026-12-07"
     }
    ],
