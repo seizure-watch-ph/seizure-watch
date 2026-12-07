@@ -2,7 +2,7 @@
  "exportedAt": "2026-12-07T18:35:00+08:00",
  "meta": {
   "lastChecked": "2026-12-07",
-  "lastNote": "69 cases on record"
+  "lastNote": "73 cases on record"
  },
  "runs": [
   {
@@ -27,6 +27,20 @@
     "2026-11-27-negros-murcia"
    ],
    "note": "Added a 7-vessel Navy operation in Western Mindanao (₱134.6M) and three police seizures in Tampilisan, Tubod and Tagum; new reporting added to the Batangas, Murcia and Zamboanga cases. Run by hand after the 7:13 a.m. automatic run failed."
+  },
+  {
+   "date": "2026-12-07",
+   "count": 4,
+   "added": [
+    "2026-12-06-gensan-tambler",
+    "2026-11-30-sultan-naga-dimaporo",
+    "2026-11-26-iligan-suarez",
+    "2026-08-17-baliwasan-zamboanga"
+   ],
+   "updated": [
+    "2026-12-03-batangas-san-juan"
+   ],
+   "note": "Added police cigarette seizures in General Santos (₱4.36M, 6 Dec), Sultan Naga Dimaporo (₱2.8M, 30 Nov) and Iligan (₱1.6M, 26 Nov), plus a missed Aug 2026 CIDG RA 12022 case in Zamboanga City (₱16M); Manila Times added to the Batangas case. No new rice, onion, sugar or meat smuggling seizures found."
   },
   {
    "date": "2026-12-07",
@@ -127,6 +141,12 @@
      "title": "Private wharf, public enemy: eight containers of illicit cigarettes intercepted in Batangas",
      "url": "https://www.morningstandardph.com/2026/12/06/private-wharf-public-enemy-mendoza-fires-warning-shot-vs-smugglers-eight-containers-of-illicit-cigarettes-intercepted-in-batangas/",
      "date": "2026-12-06"
+    },
+    {
+     "outlet": "Manila Times",
+     "title": "P400M smuggled cigarettes seized in Batangas; 14 nabbed",
+     "url": "https://www.manilatimes.net/2026/12/05/regions/%20/p400m-smuggled-cigarettes-seized-in-batangas-14-nabbed/2483920",
+     "date": "2026-12-05"
     }
    ],
    "lat": 13.83,
@@ -2395,6 +2415,186 @@
    "addedAt": "2026-12-07",
    "lat": 7.45,
    "lon": 125.8
+  },
+  {
+   "id": "2026-12-06-gensan-tambler",
+   "kind": "Seizure",
+   "date": "2026-12-06",
+   "category": "Tobacco",
+   "commodities": [
+    "Cigarettes"
+   ],
+   "title": "Maritime police catch 109 master cases of cigarettes being loaded into a reefer truck in General Santos City",
+   "location": "Brgy. Tambler, General Santos City",
+   "island": "Mindanao",
+   "agencies": [
+    "PNP Maritime Group"
+   ],
+   "quantity": "109 master cases",
+   "value": 4360000,
+   "valueNote": "reported as ₱4.36M",
+   "legal": "RA 10863 (Customs Modernization and Tariff Act)",
+   "aaes": false,
+   "status": "Seized",
+   "summary": "Acting on a tip about illegal loading, General Santos City maritime police found suspected smuggled cigarettes being transferred to a refrigerated truck on Sunday morning. Five people who could not show import papers or proof of ownership were arrested.",
+   "sources": [
+    {
+     "outlet": "Pulis Serbis Balita (PNP)",
+     "title": "Php4.36M halaga ng hinihinalang smuggled na sigarilyo, nasabat ng PNP sa General Santos City; limang suspek, arestado",
+     "url": "https://psbalita.com/php4-36m-halaga-ng-hinihinalang-smuggled-na-sigarilyo-nasabat-ng-pnp-sa-general-santos-city-limang-suspek-arestado/",
+     "date": "2026-12-07"
+    }
+   ],
+   "addedAt": "2026-12-07",
+   "lat": 6.08,
+   "lon": 125.138,
+   "photo": {
+    "url": "https://psbalita.com/wp-content/uploads/2026/12/viber_image_2026-12-07_10-11-29-555.jpg",
+    "credit": "Pulis Serbis Balita (PNP)",
+    "page": "https://psbalita.com/php4-36m-halaga-ng-hinihinalang-smuggled-na-sigarilyo-nasabat-ng-pnp-sa-general-santos-city-limang-suspek-arestado/",
+    "alt": "Seized master cases of cigarettes and a refrigerated truck in General Santos City",
+    "kind": "preview"
+   }
+  },
+  {
+   "id": "2026-11-30-sultan-naga-dimaporo",
+   "kind": "Seizure",
+   "date": "2026-11-30",
+   "category": "Tobacco",
+   "commodities": [
+    "Cigarettes"
+   ],
+   "title": "3,498 reams of cigarettes seized on the shore of Sultan Naga Dimaporo, Lanao del Norte",
+   "location": "Brgy. Sugod, Sultan Naga Dimaporo, Lanao del Norte",
+   "island": "Mindanao",
+   "agencies": [
+    "PNP"
+   ],
+   "quantity": "3,498 reams (Platinum-White)",
+   "value": 2798400,
+   "valueNote": "PRO-10 figure; also reported as ₱2.79M / nearly ₱2.8M",
+   "legal": "RA 10863 (Customs Modernization and Tariff Act)",
+   "aaes": false,
+   "status": "Seized",
+   "summary": "Following a citizen's tip, provincial intelligence and local police found suspected smuggled cigarettes on the shoreline around 11 p.m. and arrested a 41-year-old alleged watchman. The goods are held by the provincial mobile force pending turnover to the BOC.",
+   "sources": [
+    {
+     "outlet": "Daily Tribune",
+     "title": "P2.8-M suspected smuggled cigarettes seized in Lanao del Norte",
+     "url": "https://tribune.net.ph/2026/12/01/p28-m-suspected-smuggled-cigarettes-seized-in-lanao-del-norte",
+     "date": "2026-12-01"
+    },
+    {
+     "outlet": "Pulis Serbis Balita (PNP)",
+     "title": "Php2.79M halaga ng hinihinalang smuggled na sigarilyo, nakumpiska ng PRO10 sa Lanao del Norte; suspek, arestado",
+     "url": "https://psbalita.com/php2-79m-halaga-ng-hinihinalang-smuggled-na-sigarilyo-nakumpiska-ng-pro10-sa-lanao-del-norte-suspek-arestado/",
+     "date": "2026-12-02"
+    },
+    {
+     "outlet": "Inquirer",
+     "title": "P2.8M 'smuggled' cigarettes seized along Lanao del Norte coast",
+     "url": "https://newsinfo.inquirer.net/2349981/p2-8m-smuggled-cigarettes-seized-along-lanao-del-norte-coast",
+     "date": "2026-12-01"
+    }
+   ],
+   "addedAt": "2026-12-07",
+   "lat": 7.7983,
+   "lon": 123.7306,
+   "mapNote": "Town centre (barangay not pinned)",
+   "photo": {
+    "url": "https://psbalita.com/wp-content/uploads/2026/12/viber_image_2026-12-02_11-11-45-166.jpg",
+    "credit": "Pulis Serbis Balita (PNP)",
+    "page": "https://psbalita.com/php2-79m-halaga-ng-hinihinalang-smuggled-na-sigarilyo-nakumpiska-ng-pro10-sa-lanao-del-norte-suspek-arestado/",
+    "alt": "Reams of seized cigarettes in Lanao del Norte",
+    "kind": "preview"
+   }
+  },
+  {
+   "id": "2026-11-26-iligan-suarez",
+   "kind": "Seizure",
+   "date": "2026-11-26",
+   "category": "Tobacco",
+   "commodities": [
+    "Cigarettes"
+   ],
+   "title": "Near-collision with a police patrol leads to seizure of ₱1.6M in cigarettes in Iligan City",
+   "location": "Luwalhati Village, Brgy. Suarez, Iligan City (intercepted in Brgy. Maria Cristina)",
+   "island": "Mindanao",
+   "agencies": [
+    "PNP"
+   ],
+   "quantity": "40 cases (2,000 reams)",
+   "value": 1600000,
+   "valueNote": "estimate, about ₱1.6M",
+   "legal": "RA 10863 (Customs Modernization and Tariff Act)",
+   "aaes": false,
+   "status": "Seized",
+   "summary": "Around 3 a.m., police and barangay peacekeepers chased two vehicles after a near-hit and found cigarettes reportedly bought in Pantar and bound for Tipanoy. Daily Tribune reports five people arrested; Inquirer says they were released after documentation. The cigarettes await turnover to the BOC.",
+   "sources": [
+    {
+     "outlet": "Daily Tribune",
+     "title": "P1.6M in suspected smuggled cigarettes seized in Iligan",
+     "url": "https://tribune.net.ph/2026/11/26/p16m-in-suspected-smuggled-cigarettes-seized-in-iligan",
+     "date": "2026-11-26"
+    },
+    {
+     "outlet": "Inquirer",
+     "title": "Near-hit incident leads to seizure of contraband cigarettes in Iligan",
+     "url": "https://newsinfo.inquirer.net/2348674/near-hit-incident-leads-to-seizure-of-contraband-cigarettes-in-iligan",
+     "date": "2026-11-29"
+    }
+   ],
+   "addedAt": "2026-12-07",
+   "lat": 8.205,
+   "lon": 124.235,
+   "photo": {
+    "url": "https://newsinfo.inquirer.net/files/2026/11/1795739582441-1.jpg",
+    "credit": "Iligan City Police Office, via Inquirer",
+    "page": "https://newsinfo.inquirer.net/2348674/near-hit-incident-leads-to-seizure-of-contraband-cigarettes-in-iligan",
+    "alt": "Police pose with seized cigarettes after inventory in Iligan City",
+    "kind": "preview"
+   }
+  },
+  {
+   "id": "2026-08-17-baliwasan-zamboanga",
+   "kind": "Seizure",
+   "date": "2026-08-17",
+   "dateNote": "Seizure date not stated; article published 17 Aug 2026",
+   "category": "Tobacco",
+   "commodities": [
+    "Cigarettes"
+   ],
+   "title": "CIDG arrests vendor with over ₱16M in smuggled cigarettes in Baliwasan Grande, Zamboanga City",
+   "location": "Brgy. Baliwasan Grande, Zamboanga City",
+   "island": "Mindanao",
+   "agencies": [
+    "CIDG"
+   ],
+   "quantity": "Not stated",
+   "value": 16000000,
+   "valueNote": "more than ₱16M",
+   "legal": "RA 12022 (Anti-Agricultural Economic Sabotage Act); no graphic health warnings or BIR tax stamps",
+   "aaes": true,
+   "status": "Seized",
+   "summary": "CIDG operatives caught a 47-year-old man from Sulu allegedly selling cigarettes that lacked health warnings and tax stamps. The CIDG director framed the operation under the Anti-Agricultural Economic Sabotage Act.",
+   "sources": [
+    {
+     "outlet": "GMA Regional TV",
+     "title": "P16M alleged smuggled cigarettes seized in Zamboanga City",
+     "url": "https://www.gmanetwork.com/regionaltv/news/115191/p16m-alleged-smuggled-cigarettes-seized-in-zamboanga-city/story/",
+     "date": "2026-08-17"
+    }
+   ],
+   "addedAt": "2026-12-07",
+   "lat": 6.918,
+   "lon": 122.058,
+   "photo": {
+    "url": "https://images.gmanews.tv/regionaltv2023/content_images/article/sigarilyo-site_2026_08_17_11_37_22.jpeg",
+    "credit": "Criminal Investigation and Detection Group, via GMA Regional TV",
+    "page": "https://www.gmanetwork.com/regionaltv/news/115191/p16m-alleged-smuggled-cigarettes-seized-in-zamboanga-city/story/",
+    "alt": "Seized cigarettes in Zamboanga City",
+    "kind": "preview"
+   }
   },
   {
    "id": "2026-12-04-nmis-tarlac-cebu-meat",
